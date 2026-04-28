@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Index</title>
+    <style>
+        body { 
+            background-color: #1a1a1a; 
+            color: #e0e0e0; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            padding: 20px; 
+            margin: 0;
+        }
+        .container { max-width: 1200px; margin: auto; }
+        .item { 
+            background: #2d2d2d; 
+            margin-bottom: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            border: 1px solid #444;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .meta { 
+            font-size: 0.85em; 
+            color: #aaa; 
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+        img, video { 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        audio { width: 100%; margin-top: 10px; }
+        pre { 
+            background: #0d0d0d; 
+            padding: 15px; 
+            overflow-x: auto; 
+            white-space: pre-wrap; 
+            font-size: 0.85em;
+            color: #00ff41;
+            border-left: 3px solid #00ff41;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        .copy-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 20px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            transition: all 0.2s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            width: auto;
+            min-width: 80px;
+        }
+        .copy-btn:hover { 
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: scale(1.02);
+        }
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+        .download-link {
+            display: inline-block;
+            background: #4da6ff;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-top: 10px;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+        .download-link:hover {
+            background: #6bb5ff;
+        }
+        h1 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .file-count {
+            color: #aaa;
+            margin-left: 15px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .item { padding: 12px; }
+            .copy-btn { padding: 5px 10px; font-size: 11px; min-width: 70px; }
+        }
+    </style>
+    <script>
+        function copyText(btn, elementId) {
+            // Get the pre element content
+            const preElement = document.getElementById(elementId);
+            if (!preElement) {
+                console.error('Element not found:', elementId);
+                return;
+            }
+            
+            // Get the text content (including line breaks)
+            const text = preElement.innerText;
+            
+            // Modern approach
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '✓ Copied!';
+                    btn.style.background = 'linear-gradient(135deg, #00b09b 0%, #96c93d 100%)';
+                    setTimeout(() => { 
+                        btn.innerHTML = originalText;
+                        btn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    fallbackCopy(text, btn);
+                });
+            } else {
+                // Fallback for older browsers
+                fallbackCopy(text, btn);
+            }
+        }
+        
+        function fallbackCopy(text, btn) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✓ Copied!';
+                btn.style.background = 'linear-gradient(135deg, #00b09b 0%, #96c93d 100%)';
+                setTimeout(() => { 
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                }, 2000);
+            } catch (err) {
+                console.error('Fallback copy failed: ', err);
+                btn.innerHTML = '❌ Failed';
+                setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>📁 Backups Index</h1>
+        <span class="file-count" id="fileCount">2 files total</span>
+<div class='item'>
+<div class='meta'><strong>📄 cloudflared.txt</strong> | 💾 Size: 4.0K</div>
+<button class='copy-btn' onclick='copyText(this, "text-1_7b08347f")'>📋 Copy Text</button>
+<pre id='text-1_7b08347f'>
+
+ cloudflared tunnel --url http://192.168.0.5</pre>
+</div>
+<div class='item'>
+<div class='meta'><strong>📄 youtube.txt</strong> | 💾 Size: 4.0K</div>
+<button class='copy-btn' onclick='copyText(this, "text-5_f12678cf")'>📋 Copy Text</button>
+<pre id='text-5_f12678cf'>
+
+  https://www.youtube.com/@xyzsites</pre>
+</div>
+</div>
+<script>
+// Display the actual file count
+document.getElementById('fileCount').innerText = '2 files total';
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
